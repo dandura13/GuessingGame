@@ -1,0 +1,31 @@
+--- Purpose: The user guesses a randomly generated number up to 7 times.
+---If all attempts fail, the user will lose. If they guess correctly, they will win.
+--- After each game, the player will be asked if they would like to play again.
+--- Created by Christian D
+--- Date: 9/24/25
+math.randomseed(os.time())
+keepGoing = "y"
+while keepGoing == "y" do
+print "Welcome to the guessing game! I will choose a number between 1 and 100, and you have to guess it! You will have 7 tries to guess my number!"
+    random = math.random(1,100)
+    numGuesses = 1
+    isCorrect = false
+    while numGuesses < 8 and isCorrect == false do
+        print "Enter your guess: "
+        userGuess = tonumber(io.read())
+        while userGuess == nil or userGuess < 1 or userGuess > 100 do
+            print "Error: Invalid input, please try again: "
+            userGuess = tonumber(io.read())
+        end
+        if userGuess == random then
+            print("Congratulations, you guessed my number. You used " ..numGuesses.." guesses!")
+            isCorrect = true
+        else
+            print("Sorry. You did not guess my number. You have "..7-numGuesses.. " guesses remaining.")
+            numGuesses = numGuesses + 1
+        end
+    end
+    print "Would you like to play again? Enter y to play again or enter anything else to quit: "
+    keepGoing = io.read()
+end
+print "Goodbye!"
